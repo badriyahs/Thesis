@@ -788,6 +788,28 @@ figure.drawing video { mix-blend-mode: multiply; }
 .night img { mix-blend-mode: lighten; }
 .night figcaption { color: rgba(243, 233, 216, 0.6); }
 
+/* A run of plates (1d), like the pages of a photo book: every picture edge to edge across the paper,
+   a hair apart, pairs side by side; captions stay on the text column. The run as a whole is kept on the grid. */
+.plates {
+  --plate-gap: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--plate-gap);
+  margin: calc(var(--line) * 2) calc(var(--margin) * -1);
+}
+.plates > figure,
+.plates > .pair,
+.plates > .night-band { margin: 0; }
+.plates .pair { gap: var(--plate-gap); }
+.plates figcaption { margin: calc(var(--line) * 0.5) 0 calc(var(--line) * 0.5); padding: 0 var(--margin); }
+.plates .pair > figcaption { margin-top: calc(var(--line) * 0.5 - var(--plate-gap)); }
+/* the projection video on its own dark band, edge to edge */
+.night-band { padding: calc(var(--line) * 1.5) var(--margin); background: var(--night); }
+.night-band figure { margin: 0 auto; }
+.night-band video,
+.night-band img { mix-blend-mode: lighten; }
+.night-band figcaption { padding: 0; margin-bottom: 0; color: rgba(243, 233, 216, 0.6); }
+
 /* One picture on a page may run edge to edge across the paper; its caption stays on the text column */
 figure.wide {
   margin-left: calc(var(--margin) * -1);

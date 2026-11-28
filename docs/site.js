@@ -131,8 +131,8 @@ const PAGES = [
   function snapToGrid() {
     const line = parseFloat(getComputedStyle(document.body).lineHeight);
     if (!line) return;
-    document.querySelectorAll("main figure, main .pair, main .verses li").forEach((el) => {
-      if (el.parentElement.closest(".pair")) return;   // a picture inside a pair: the pair is padded as one
+    document.querySelectorAll("main figure, main .pair, main .verses li, main .plates").forEach((el) => {
+      if (el.parentElement.closest(".pair, .plates")) return;   // inside a pair or a run of plates: padded as one
       el.style.paddingBottom = "";
       const base = parseFloat(getComputedStyle(el).paddingBottom) || 0;
       const h = el.getBoundingClientRect().height;
