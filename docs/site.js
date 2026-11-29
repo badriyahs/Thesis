@@ -196,11 +196,13 @@ const PAGES = [
     btn.addEventListener("click", () => { if (audio.paused) audio.play(); else audio.pause(); });
     audio.addEventListener("play", () => { btn.innerHTML = PAUSE; btn.setAttribute("aria-label", "Pause the sound"); box.classList.add("playing"); });
     audio.addEventListener("pause", () => { btn.innerHTML = PLAY; btn.setAttribute("aria-label", "Play the sound"); box.classList.remove("playing"); });
-    audio.addEventListener("timeupdate", () => {
+    const update = () => {
       if (!audio.duration) return;
       fill.style.width = (audio.currentTime / audio.duration) * 100 + "%";
       time.textContent = fmt(audio.duration - audio.currentTime);
-    });
+    };
+    audio.addEventListener("timeupdate", update);
+    audio.addEventListener("seeked", update);   // the line and the time follow a tap on the line, even while paused
     track.addEventListener("click", (e) => {
       const r = track.getBoundingClientRect();
       const go = () => { audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration; };
