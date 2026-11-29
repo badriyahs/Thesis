@@ -569,7 +569,9 @@ h2 {
 /* Like the old Cargo pages: a line of space between paragraphs,
    and <p class="indent"> sets the first line deep in. */
 p { margin: 0 0 var(--line); }
-p.indent { text-indent: 4.5em; }
+p.indent { text-indent: 2em; }
+/* indented paragraphs run straight on, like a printed book: the indent alone marks a new one */
+main.page > p.indent:has(+ p.indent) { margin-bottom: 0; }
 header.title + p.indent, h2 + p.indent, h3 + p.indent, .epigraph + p.indent,
 hr + p.indent, figure + p.indent, .pair + p.indent, .night + p.indent, .soon + p.indent { text-indent: 0; }
 h1, h2, h3, .title h1, figcaption { text-wrap: balance; }
@@ -967,7 +969,7 @@ figure.pair { flex-wrap: wrap; }
 }
 
 /* ---------- field notes: each entry is a card of the blue paper ----------
-   Closed, a card shows its photo, where and when, "read" on the right, and the first lines.
+   Closed, a card shows its photo and the line under it, where and when, "read" on the right, and the first lines.
    Open, the same card grows to hold the whole entry. Everything inside sits on whole lines. */
 
 .field-note {
@@ -978,7 +980,7 @@ figure.pair { flex-wrap: wrap; }
 .field-note summary {
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-areas: "photo photo" "when more" "text text";
+  grid-template-areas: "photo photo" "credit credit" "when more" "text text";
   column-gap: var(--line);
   padding: var(--line);
   cursor: pointer;
@@ -990,8 +992,19 @@ figure.pair { flex-wrap: wrap; }
   display: block;
   width: calc(100% + var(--line) * 2);
   height: calc(var(--line) * 9);
-  margin: calc(var(--line) * -1) calc(var(--line) * -1) var(--line);
+  margin: calc(var(--line) * -1) calc(var(--line) * -1) 0;
   object-fit: cover;
+}
+/* the line under each photo: where it came from, then a line of space before the date */
+.field-note .note-credit,
+.field-note figcaption {
+  font-size: var(--small);
+  color: rgba(243, 233, 216, 0.6);
+}
+.field-note .note-credit {
+  grid-area: credit;
+  line-height: var(--line);
+  margin-bottom: var(--line);
 }
 .field-note .when {
   grid-area: when;
@@ -1242,7 +1255,7 @@ body.guides .pager { background: transparent; }
   .credits-block { margin-top: calc(var(--line) * 1.5); }   /* so the cover still fits a phone's screen */
   .data th, .data td { padding-right: 0.45em; }          /* the table fits a phone's width */   /* old Cargo widths only (not the spacing site.js adds) */
   .notes { margin-left: 0; }
-  p.indent { text-indent: 2.5em; }
+  p.indent { text-indent: 1.5em; }
 }
 
 /* ---------- fingers: on phones and tablets every menu line is easy to tap ---------- */
