@@ -82,9 +82,9 @@
   --quick: 0.25s;
 
   /* type */
-  --text:  1.14rem;                    /* body text: about 60 letters a line, like a book */
+  --text:  1.06rem;                    /* body text: about 65 letters a line, like a book */
   --line:  1.55rem;                    /* one line = the grid unit (close lines, like the old Cargo page) */
-  --small: 0.96rem;                    /* captions, notes, menu */
+  --small: 0.9rem;                     /* captions, notes, menu */
   --title: 1.35rem;                    /* chapter titles: a touch bigger than the text, like Cargo */
 
   /* layout */
